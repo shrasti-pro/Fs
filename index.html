@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fashion Store</title>
+
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Embedded CSS -->
+    <style>
+        /* Color variables */
+        :root {
+            --primary-red: #e74c3c;
+            --dark-header: #1a1a1a;
+            --bg-light: #f8f9fa;
+        }
+
+        /* Enable smooth scrolling when clicking navigation links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+
+        /* Top Bar Styles */
+        .top-bar {
+            background-color: #f5f5f5;
+            font-size: 13px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        /* Logo Styles */
+        .brand-logo {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            font-weight: bold;
+            color: #222;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .brand-logo span {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--primary-red);
+        }
+
+        /* Navigation Bar */
+        .main-nav {
+            background-color: var(--dark-header);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .main-nav .nav-link {
+            color: #ffffff !important;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 12px 15px !important;
+        }
+
+        .main-nav .nav-link:hover {
+            color: var(--primary-red) !important;
+        }
+
+        /* Shopping Cart Button */
+        .cart-btn {
+            background-color: var(--primary-red);
+            color: #ffffff;
+            padding: 10px 18px;
+            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Hero Section Banner */
+        .hero-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        /* Category Cards Overlay */
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .category-overlay {
+            position: absolute;
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+
+        /* Product Card Layout */
+        .product-card {
+            border: 1px solid #eeeeee;
+            padding: 15px;
+            text-align: center;
+            background: #ffffff;
+            border-radius: 6px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .product-title {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #555555;
+            font-weight: 600;
+        }
+
+        .product-price {
+            color: #222222;
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        /* Add to Cart Button */
+        .btn-add-cart {
+            background-color: var(--primary-red);
+            color: #ffffff;
+            font-size: 13px;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            width: 100%;
+        }
+
+        .btn-add-cart:hover {
+            background-color: #c0392b;
+            color: #ffffff;
+        }
+
+        /* Footer Section */
+        .footer-main {
+            background-color: #f9f9f9;
+            border-top: 1px solid #eaeaea;
+            padding: 40px 0;
+            font-size: 13px;
+        }
+
+        .footer-heading {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+  
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar py-2">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-none d-md-block">
+                <span class="me-4"><i class="fa fa-shopping-cart text-dark me-1"></i> FREE SHIPPING ON ALL ORDERS</span>
+                <span class="me-4"><i class="fa fa-rotate-left text-dark me-1"></i> 100% MONEY BACK GUARANTEE</span>
+                <span><i class="fa fa-headset text-dark me-1"></i> ONLINE SUPPORT 24/7</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGO AND SEARCH HEADER -->
+    <header class="py-3 bg-white border-bottom">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+            
+            <!-- Store Logo -->
+            <a href="#home" class="brand-logo text-center">
+                ~ the ~ 
+                <div class="text-danger fw-bold">FASHION</div>
+                <span>STORE</span>
+            </a>
+            
+            <!-- Search Bar -->
+            <div class="input-group w-50 d-none d-md-flex">
+                <input type="text" id="searchInput" class="form-control" placeholder="Search products (shirt, jacket, dress)...">
+                <button class="btn btn-danger" id="searchBtn" type="button"><i class="fa fa-search"></i></button>
+            </div>
+            
+            <!-- Social Media Icons -->
+            <div class="ms-auto">
+                <a href="https://facebook.com" target="_blank" class="text-dark me-3"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com" target="_blank" class="text-dark me-3"><i class="fab fa-twitter"></i></a>
+                <a href="https://instagram.com" target="_blank" class="text-dark me-3"><i class="fab fa-instagram"></i></a>
+                <a href="https://youtube.com" target="_blank" class="text-dark me-3"><i class="fab fa-youtube"></i></a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- NAV BAR -->
+    <nav class="navbar navbar-expand-lg main-nav p-0">
+        <div class="container">
+            <button class="navbar-toggler text-white my-2 ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainMenu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#shop">SHOP</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#men">MEN</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#women">WOMEN</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#blog">BLOG</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">CONTACT</a></li>
+                </ul>
+            </div>
+            <!-- Shopping Cart Button -->
+            <div>
+                <button class="cart-btn" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer">
+                    <i class="fa fa-shopping-cart me-2"></i> Shopping Cart (<span id="cartCount">0</span>)
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO BANNER SECTION -->
+    <section id="home" class="hero-banner">
+        <div class="container">
+            <span class="badge bg-danger mb-2 fs-6">NEW ARRIVAL</span>
+            <h1 class="display-4 fw-bold">COLLECTION 2026</h1>
+            <p class="fs-5">_____for____</p>
+            <p class="fs-5"> MEN & WOMEN</p>
+        </div>
+    </section>
+
+    <!-- CATEGORIES SECTION -->
+    <section class="py-5" id="shop">
+        <div class="container">
+            <h3 class="border-bottom pb-2 mb-4">CATEGORIES</h3>
+            <div class="row g-4">
+                <div class="col-12 col-md-4">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=500&q=80" alt="Clothes">
+                        <div class="category-overlay">
+                            <h4>CLOTHES</h4>
+                            <a href="#women" class="btn btn-danger btn-sm mt-2">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80" alt="Footwear">
+                        <div class="category-overlay">
+                            <h4>FOOTWEAR</h4>
+                            <a href="#men" class="btn btn-danger btn-sm mt-2">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80" alt="Hand Bags">
+                        <div class="category-overlay">
+                            <h4>HAND BAGS</h4>
+                            <a href="#women" class="btn btn-danger btn-sm mt-2">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEN SECTION -->
+    <section class="py-5 bg-light" id="men">
+        <div class="container">
+            <h3 class="border-bottom pb-2 mb-4">MEN'S COLLECTION</h3>
+            <div class="row g-4">
+                <div class="col-12 col-lg-4">
+                    <div class="category-card h-100">
+                        <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=600&q=80" class="h-100" alt="Men Promo">
+                        <div class="category-overlay">
+                            <h2>FOR MEN</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4 product-item">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=400&q=80" alt="Casual Men Shirt">
+                        <div class="product-title">Classic Men T-Shirt</div>
+                        <div class="product-price">Rs.345.00</div>
+                        <button class="btn btn-add-cart" onclick="addToCart('Classic Men T-Shirt', 345.00)">
+                            <i class="fa fa-shopping-bag me-1"></i> Add to cart
+                        </button>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4 product-item">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=400&q=80" alt="Men Leather Jacket">
+                        <div class="product-title">Men Leather Jacket</div>
+                        <div class="product-price">Rs.189.99</div>
+                        <button class="btn btn-add-cart" onclick="addToCart('Men Leather Jacket', 189.99)">
+                            <i class="fa fa-shopping-bag me-1"></i> Add to cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WOMEN SECTION -->
+    <section class="py-5" id="women">
+        <div class="container">
+            <h3 class="border-bottom pb-2 mb-4">WOMEN'S COLLECTION</h3>
+            <div class="row g-4">
+                <div class="col-12 col-sm-6 col-lg-3 product-item">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=400&q=80" alt="Printed Chiffon Dress">
+                        <div class="product-title">Printed Chiffon Dress</div>
+                        <div class="product-price">Rs.161.19</div>
+                        <button class="btn btn-add-cart" onclick="addToCart('Printed Chiffon Dress', 161.19)">
+                            <i class="fa fa-shopping-bag me-1"></i> Add to cart
+                        </button>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 product-item">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=400&q=80" alt="Yellow Summer Dress">
+                        <div class="product-title">Yellow Summer Dress</div>
+                        <div class="product-price">Rs.555.00</div>
+                        <button class="btn btn-add-cart" onclick="addToCart('Yellow Summer Dress', 555.00)">
+                            <i class="fa fa-shopping-bag me-1"></i> Add to cart
+                        </button>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="category-card h-100">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80" class="h-100" alt="Women Promo">
+                        <div class="category-overlay">
+                            <h2>FOR WOMEN</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG SECTION -->
+    <section class="py-5 bg-light" id="blog">
+        <div class="container">
+            <h3 class="border-bottom pb-2 mb-4">FROM THE BLOG</h3>
+            <div class="row g-4">
+                <div class="col-12 col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Blog Post">
+                        <div class="card-body">
+                            <h6 class="fw-bold">2026 Spring Trends</h6>
+                            <p class="text-muted small">Discover the upcoming color palettes and jacket designs for this season.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Blog Post">
+                        <div class="card-body">
+                            <h6 class="fw-bold">Styling Handbags Right</h6>
+                            <p class="text-muted small">Match your daily outfits with key handbag styles effortlessly.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Blog Post">
+                        <div class="card-body">
+                            <h6 class="fw-bold">Casual Footwear Guide</h6>
+                            <p class="text-muted small">How to pair modern sneakers with vintage apparel without overdoing it.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOPPING CART SIDEBAR -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartDrawer">
+        <div class="offcanvas-header bg-dark text-white">
+            <h5 class="mb-0"><i class="fa fa-shopping-cart me-2"></i> Your Shopping Cart</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column justify-content-between">
+            <ul class="list-group list-group-flush" id="cartItemList">
+                <li class="list-group-item text-center text-muted py-4">Your cart is currently empty.</li>
+            </ul>
+            <div class="border-top pt-3">
+                <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+                    <span>Total:</span>
+                    <span id="cartTotal">Rs.0.00</span>
+                </div>
+                <button class="btn btn-danger w-100 py-2 fw-bold" onclick="alert('Proceeding to checkout! paytm not connected')">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER SECTION -->
+    <footer class="footer-main" id="contact">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-md-3">
+                    <div class="brand-logo mb-2"> ~ the ~<br><span class="text-danger">FASHION</span>STORE</div>
+                    <p class="text-muted small">Your primary destination for latest trends, footwear, and style collections.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="footer-heading">Quick Links</div>
+                    <ul class="list-unstyled text-muted small">
+                        <li><a href="#home" class="text-decoration-none text-muted">Home</a></li>
+                        <li><a href="#shop" class="text-decoration-none text-muted">Categories</a></li>
+                        <li><a href="#men" class="text-decoration-none text-muted">Men's Wear</a></li>
+                        <li><a href="#women" class="text-decoration-none text-muted">Women's Wear</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="footer-heading">Customer Care</div>
+                    <ul class="list-unstyled text-muted small">
+                        <li><a href="#" class="text-decoration-none text-muted">Contact Us</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Shipping Info</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Returns & Exchanges</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-3">
+                    <div class="footer-heading">Store Information</div>
+                    <ul class="list-unstyled text-muted small">
+                        <li class="mb-2"><i class="fa fa-map-marker-alt me-2 text-danger"></i> 123 Fashion Street, India</li>
+                        <li class="mb-2"><i class="fa fa-envelope me-2 text-dark"></i> support@fashionstore.com</li>
+                        <li><i class="fa fa-phone me-2 text-dark"></i> 9926544528</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Embedded Custom JavaScript -->
+    <script>
+        // Store items added to the shopping cart
+        var cart = [];
+
+        // Function to add a product to the cart
+        function addToCart(title, price) {
+            // 1. Add item object to cart array
+            cart.push({
+                name: title,
+                price: price
+            });
+
+            // 2. Refresh the visible cart details
+            updateCartUI();
+
+            // 3. Open the side cart panel automatically
+            var cartElement = document.getElementById('cartDrawer');
+            var bsCart = new bootstrap.Offcanvas(cartElement);
+            bsCart.show();
+        }
+
+        // Function to remove an item from cart by its position (index)
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        // Function to update cart UI elements (count, item list, total price)
+        function updateCartUI() {
+            var cartCountLabel = document.getElementById('cartCount');
+            var cartItemList = document.getElementById('cartItemList');
+            var cartTotalLabel = document.getElementById('cartTotal');
+
+            // Update the counter on top header button
+            cartCountLabel.innerText = cart.length;
+
+            // If empty, show default message
+            if (cart.length === 0) {
+                cartItemList.innerHTML = '<li class="list-group-item text-center text-muted py-4">Your cart is currently empty.</li>';
+                cartTotalLabel.innerText = 'Rs.0.00';
+                return;
+            }
+
+            // Clear old list items before rendering
+            cartItemList.innerHTML = '';
+            var totalAmount = 0;
+
+            // Loop through each item in the cart array
+            for (var i = 0; i < cart.length; i++) {
+                var item = cart[i];
+                totalAmount += item.price;
+
+                cartItemList.innerHTML += 
+                    '<li class="list-group-item d-flex justify-content-between align-items-center">' +
+                        '<div>' +
+                            '<div class="fw-bold small">' + item.name + '</div>' +
+                            '<div class="text-muted small">Rs.' + item.price.toFixed(2) + '</div>' +
+                        '</div>' +
+                        '<button class="btn btn-sm btn-outline-danger" onclick="removeFromCart(' + i + ')">&times;</button>' +
+                    '</li>';
+            }
+
+            // Display total price formatted to 2 decimal places
+            cartTotalLabel.innerText = 'Rs.' + totalAmount.toFixed(2);
+        }
+
+        // Simple live search functionality
+        var searchInput = document.getElementById('searchInput');
+
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function() {
+                var searchText = searchInput.value.toLowerCase();
+                var productCards = document.querySelectorAll('.product-item');
+
+                for (var i = 0; i < productCards.length; i++) {
+                    var productTitle = productCards[i].querySelector('.product-title').innerText.toLowerCase();
+
+                    // Check if the product title contains searched query
+                    if (productTitle.includes(searchText)) {
+                        productCards[i].style.display = 'block';
+                    } else {
+                        productCards[i].style.display = 'none';
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
