@@ -440,7 +440,8 @@
                     <span>Total:</span>
                     <span id="cartTotal">Rs.0.00</span>
                 </div>
-                <button class="btn btn-danger w-100 py-2 fw-bold" onclick="alert('Proceeding to checkout! paytm not connected')">Checkout</button>
+                <button class="btn btn-danger w-100 py-2 fw-bold" onclick="handleCheckout()">Checkout</button>
+
             </div>
         </div>
     </div>
@@ -487,25 +488,55 @@
 
     <!-- Embedded Custom JavaScript -->
     <script>
-        // Store items added to the shopping cart
-        var cart = [];
+      // Store items added to the shopping cart
+     var cart = [];
+
+    // Reuse a single drawer instance so the screen doesn't freeze
+     var cartDrawerInstance = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    var cartElement = document.getElementById('cartDrawer');
+    if (cartElement) {
+        cartDrawerInstance = new bootstrap.Offcanvas(cartElement);
+    }
+});
+
 
         // Function to add a product to the cart
-        function addToCart(title, price) {
-            // 1. Add item object to cart array
-            cart.push({
-                name: title,
-                price: price
-            });
+     function addToCart(title, price) {
+    // 1. Add item object to cart array
+    cart.push({
+        name: title,
+        price: price
+    });
 
-            // 2. Refresh the visible cart details
-            updateCartUI();
+    // 2. Refresh the visible cart details
+    updateCartUI();
+         
+// Function to handle Checkout action safely
+function handleCheckout() {
+    if (cart.length === 0) {
+        alert("Your cart is empty! Add some products first.");
+        return;
+    }
 
-            // 3. Open the side cart panel automatically
-            var cartElement = document.getElementById('cartDrawer');
-            var bsCart = new bootstrap.Offcanvas(cartElement);
-            bsCart.show();
-        }
+    alert("Proceeding to checkout! Paytm not connected");
+    
+    // Empty cart and close drawer cleanly
+    cart = [];
+    updateCartUI();
+
+    if (cartDrawerInstance) {
+        cartDrawerInstance.hide();
+    }
+}
+
+    // 3. Open side cart using existing instance
+    if (cartDrawerInstance) {
+        cartDrawerInstance.show();
+    }
+}
+
 
         // Function to remove an item from cart by its position (index)
         function removeFromCart(index) {
